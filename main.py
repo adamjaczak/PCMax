@@ -1,7 +1,7 @@
 from core import find_pc_max, tabu_search_pcmax_parallel
 from tools import make_file_logger, load_file
 
-file = "m10n200.txt"
+file = "instancja_sprawozdanie1.txt"
 filepath = f"instances/{file}"
 filepath_to_log_file = f"instances/logs/{file}"
 log_to_file = make_file_logger(filepath_to_log_file, also_print=True)
@@ -25,10 +25,10 @@ if __name__ == "__main__":
     pcmax, iters = tabu_search_pcmax_parallel(
         tasks_times,
         num_processors,
-        time_limit=180,
+        time_limit=10,
         max_workers=4,
         base_seed=42,
-        draw_chart=False,
+        draw_chart=True,
         log_fn=log_to_file,
     )
     print(f"PCMax (wieloprocesowo) z tabu search: {pcmax} (iteracji łącznie: {iters})")

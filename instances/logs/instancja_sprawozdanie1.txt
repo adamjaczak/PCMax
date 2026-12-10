@@ -1,0 +1,12 @@
+[15:40:07] === Start testu: instances/instancja_sprawozdanie1.txt ===
+[15:40:07] [WORKER seed=42] best=12 | iters=2
+[15:40:07] [WORKER seed=143] best=12 | iters=2
+[15:40:07] [WORKER seed=345] best=12 | iters=2
+[15:40:07] [WORKER seed=244] best=12 | iters=2
+[15:40:07] [PARALLEL END] best=12 | LB=12 | best_seed=42 | total_iters=8Time total: 0.004643440246582031
+[15:40:53] === Start testu: instances/instancja_sprawozdanie1.txt ===
+[15:40:53] [WORKER seed=42] best=12 | iters=2
+[15:40:53] [WORKER seed=143] best=12 | iters=2
+[15:40:53] [WORKER seed=244] best=12 | iters=2
+[15:40:53] [WORKER seed=345] best=12 | iters=2
+[15:40:53] [PARALLEL END] best=12 | LB=12 | best_seed=42 | total_iters=8Time total: 0.0044133663177490234

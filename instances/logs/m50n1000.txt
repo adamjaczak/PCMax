@@ -10,3 +10,22 @@
 [23:15:01] [WORKER seed=143] best=9763 | iters=2597
 [23:15:02] [WORKER seed=345] best=9763 | iters=2937
 [23:15:02] [PARALLEL END] best=9763 | LB=9763 | best_seed=244 | total_iters=6429
+[10:14:22] === Start testu: instances/m50n1000.txt ===
+[10:14:31] [WORKER seed=244] best=9763 | iters=426
+[10:14:31] [WORKER seed=42] best=9763 | iters=469
+[10:14:42] [WORKER seed=143] best=9763 | iters=2597
+[10:14:44] [WORKER seed=345] best=9763 | iters=2937
+[10:14:44] [PARALLEL END] best=9763 | LB=9763 | best_seed=244 | total_iters=6429
+[10:18:53] === Start testu: instances/m50n1000.txt ===
+[10:19:02] [WORKER seed=244] best=9763 | iters=426
+[10:19:02] [WORKER seed=42] best=9763 | iters=469
+[10:19:13] [WORKER seed=143] best=9763 | iters=2597
+[10:19:15] [WORKER seed=345] best=9763 | iters=2937
+[10:19:15] [PARALLEL END] best=9763 | LB=9763 | best_seed=244 | total_iters=6429
+[10:21:51] === Start testu: instances/m50n1000.txt ===
+[10:24:01] === Start testu: instances/m50n1000.txt ===
+[10:24:11] [WORKER seed=244] best=9763 | iters=426
+[10:24:11] [WORKER seed=42] best=9763 | iters=469
+[10:24:22] [WORKER seed=143] best=9763 | iters=2597
+[10:24:23] [WORKER seed=345] best=9763 | iters=2937
+[10:24:23] [PARALLEL END] best=9763 | LB=9763 | best_seed=244 | total_iters=6429Time total: 15.693843603134155

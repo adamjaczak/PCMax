@@ -8,12 +8,12 @@ import os
 
 def tabu_worker(kwargs: dict) -> tuple[int, int, int | None]:
     seed = kwargs.get("seed")
-    cmax, iters = tabu_search_pcmax(
+    cmax, iters, start_time = tabu_search_pcmax(
         **kwargs,
         draw_chart=False,
         log_fn=lambda msg: None,
     )
-    return cmax, iters, seed
+    return cmax, iters, seed, start_time
 
 def tabu_search_pcmax_parallel(
     tasks: list[int],
@@ -54,7 +54,7 @@ def tabu_search_pcmax_parallel(
     with ProcessPoolExecutor(max_workers=workers) as executor:
         futures = [executor.submit(tabu_worker, cfg) for cfg in configs]
         for future in as_completed(futures):
-            cmax, iters, seed = future.result()
+            cmax, iters, seed, start_time = future.result()
             total_iters += iters
             log_fn(f"[WORKER seed={seed}] best={cmax} | iters={iters}")
             if cmax < best_cmax:
@@ -64,6 +64,7 @@ def tabu_search_pcmax_parallel(
     log_fn(
         f"[PARALLEL END] best={best_cmax} | LB={lb} | "
         f"best_seed={best_seed} | total_iters={total_iters}"
+        f"Time total: {time.time() - start_time}"
     )
 
     if draw_chart:
@@ -329,18 +330,18 @@ def tabu_search_pcmax(
         else:
             no_improve_iters += 1
 
-    if no_improve_iters >= perturb_after:
-            _perturb_assignment(
-                rng,
-                tasks,
-                current_assignment,
-                current_loads,
-                proc_tasks,
-                num_of_processors,
-                perturb_moves,
-            )
-            tabu_until.clear()
-            no_improve_iters = 0
+        if no_improve_iters >= perturb_after:
+                _perturb_assignment(
+                    rng,
+                    tasks,
+                    current_assignment,
+                    current_loads,
+                    proc_tasks,
+                    num_of_processors,
+                    perturb_moves,
+                )
+                tabu_until.clear()
+                no_improve_iters = 0
 
     if draw_chart:
         schedule = build_schedule_dictionary(tasks, best_assignment, num_of_processors)
@@ -349,6 +350,6 @@ def tabu_search_pcmax(
     elapsed = max(time.time() - start_time, 1e-6)
     iter_per_sec = iteration / elapsed
     log_fn(
-        f"[TABU] best={best_cmax} | LB={lb} \n best_at={best_time}s | iters={iteration} ({iter_per_sec:.1f} iter/s)"
+        f"[TABU] best={best_cmax} | LB={lb} \n best_at={best_time}s | iters={iteration} ({iter_per_sec:.1f} iter/s, Time total: {time.time() - start_time} )"
     )
-    return best_cmax, iteration
+    return best_cmax, iteration, start_time

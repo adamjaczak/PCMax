@@ -1,0 +1,7 @@
+[10:26:34] === Start testu: instances/U_3_1000_25_4.txt ===
+[10:26:52] === Start testu: instances/U_3_1000_25_4.txt ===
+[10:27:26] [WORKER seed=345] best=197546 | iters=5394
+[10:29:58] [WORKER seed=244] best=197547 | iters=49979
+[10:29:58] [WORKER seed=143] best=197547 | iters=48213
+[10:29:58] [WORKER seed=42] best=197547 | iters=57842
+[10:29:58] [PARALLEL END] best=197546 | LB=197546 | best_seed=345 | total_iters=161428Time total: 180.01684975624084
